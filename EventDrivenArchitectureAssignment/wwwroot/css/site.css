@@ -1,0 +1,122 @@
+:root {
+    --bg-color: #0d0d0d;
+    --text-color: #ffffff;
+    --accent-color: #00ff41; /* Matrix/Cyberpunk green */
+    --border-color: #ffffff;
+    --card-bg: #1a1a1a;
+    --shadow-color: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1, h2, h3 {
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 4rem;
+    border-bottom: 8px solid var(--accent-color);
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.brutalist-card {
+    background: var(--card-bg);
+    border: 4px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 8px 8px 0px var(--accent-color);
+    transition: transform 0.1s ease;
+}
+
+.brutalist-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0px var(--accent-color);
+}
+
+.btn-brutalist {
+    background: var(--accent-color);
+    color: #000;
+    border: 3px solid #000;
+    padding: 0.8rem 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #fff;
+    font-size: 1.1rem;
+}
+
+.btn-brutalist:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px #fff;
+}
+
+.event-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.event-item {
+    border-left: 5px solid var(--accent-color);
+    padding: 10px 15px;
+    background: #222;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+.event-time {
+    color: #888;
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+}
+
+.event-name {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 4rem;
+    border-top: 2px solid #333;
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.signature {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+}

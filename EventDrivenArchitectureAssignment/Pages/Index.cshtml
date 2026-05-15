@@ -1,0 +1,64 @@
+@page
+@model EventDrivenArchitectureAssignment.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h1>EDA BROKER</h1>
+
+<div class="brutalist-card">
+    <h3>Order Placement Component</h3>
+    <p>This component initiates the entire flow by publishing an <code>OrderCreated</code> event.</p>
+    
+    <form method="post" asp-page-handler="PlaceOrder">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" name="customerName" placeholder="Customer Name" value="John Doe" class="btn-brutalist" style="background: #000; color: #fff; border-color: #fff;" />
+            <input type="text" name="itemName" placeholder="Item Name" value="System Design Book" class="btn-brutalist" style="background: #000; color: #fff; border-color: #fff;" />
+            <button type="submit" class="btn-brutalist">PLACE ORDER [Initiating Event]</button>
+        </div>
+    </form>
+    
+    <form method="post" asp-page-handler="Clear" style="margin-top: 10px;">
+        <button type="submit" class="btn-brutalist" style="background: #ff0055;">CLEAR HISTORY</button>
+    </form>
+</div>
+
+<div class="brutalist-card">
+    <h3>Event Log (The Broker Flow)</h3>
+    <p>Watch how events ripple through the system. Each component reacts independently.</p>
+    
+    <div class="event-log">
+        @if (!Model.History.Any())
+        {
+            <div class="event-item" style="color: #666;">No events recorded yet. Click "Place Order" to start.</div>
+        }
+        @foreach (var ev in Model.History.OrderByDescending(e => e.Timestamp))
+        {
+            <div class="event-item">
+                <div class="event-time">@ev.Timestamp.ToString("HH:mm:ss.fff") | ID: @ev.Id.ToString()[..8]</div>
+                <div class="event-name">[@ev.GetType().Name.Replace("Event", "").ToLower()]</div>
+                <div class="event-details">
+                    @if (ev is EventDrivenArchitectureAssignment.Core.OrderCreatedEvent oc) { <span>Order ID: @oc.OrderId.ToString()[..8] for @oc.ItemName</span> }
+                    else if (ev is EventDrivenArchitectureAssignment.Core.PaymentAppliedEvent pa) { <span>Payment of $@pa.Amount confirmed for Order @pa.OrderId.ToString()[..8]</span> }
+                    else if (ev is EventDrivenArchitectureAssignment.Core.PaymentDeniedEvent pd) { <span>Payment REJECTED for Order @pd.OrderId.ToString()[..8]: @pd.Reason</span> }
+                    else if (ev is EventDrivenArchitectureAssignment.Core.OrderShippedEvent os) { <span>Package SHIPPED! Tracking: @os.TrackingNumber</span> }
+                    else if (ev is EventDrivenArchitectureAssignment.Core.EmailSentEvent es) { <span>Notification: "@es.Subject" sent to @es.Recipient</span> }
+                    else { <span>@ev.ToString()</span> }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-refresh the page to show event progression
+        // In a real app we'd use SignalR
+        setTimeout(function() {
+            if (document.querySelectorAll('.event-item').length > 1) {
+                // Only refresh if there's ongoing activity
+                // window.location.reload(); 
+            }
+        }, 2000);
+    </script>
+}
